@@ -1,0 +1,1177 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Annual School Exhibition - Showcasing student talent and achievements"
+    />
+    <title>School Exhibition 2024</title>
+    <style>
+      /* CSS Reset & Base Styles */
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      :root {
+        --primary-color: #2563eb;
+        --secondary-color: #7c3aed;
+        --text-dark: #1f2937;
+        --text-light: #6b7280;
+        --bg-light: #f9fafb;
+        --white: #ffffff;
+        --transition-speed: 0.3s;
+        --border-radius: 12px;
+        --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+          "Helvetica Neue", Arial, sans-serif;
+        line-height: 1.6;
+        color: var(--text-dark);
+        background-color: var(--white);
+      }
+
+      /* Skip to Content Link */
+      .skip-link {
+        position: absolute;
+        top: -40px;
+        left: 0;
+        background: var(--primary-color);
+        color: var(--white);
+        padding: 8px 16px;
+        text-decoration: none;
+        z-index: 100;
+      }
+
+      .skip-link:focus {
+        top: 0;
+      }
+
+      /* Container */
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+
+      /* Header */
+      .header {
+        background: var(--white);
+        box-shadow: var(--shadow);
+        position: sticky;
+        top: 0;
+        z-index: 50;
+      }
+
+      .header__container {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 1rem 20px;
+      }
+
+      .header__logo {
+        font-size: 1.5rem;
+        font-weight: bold;
+        color: var(--primary-color);
+      }
+
+      .header__nav {
+        display: flex;
+        gap: 2rem;
+        list-style: none;
+      }
+
+      .header__nav a {
+        color: var(--text-dark);
+        text-decoration: none;
+        font-weight: 500;
+        transition: color var(--transition-speed);
+      }
+
+      .header__nav a:hover,
+      .header__nav a:focus {
+        color: var(--primary-color);
+      }
+
+      /* Hero Section - Dual Axis Slider */
+      .hero {
+        position: relative;
+        height: 600px;
+        overflow: hidden;
+        background: var(--text-dark);
+      }
+
+      .hero__slider {
+        position: relative;
+        width: 100%;
+        height: 100%;
+      }
+
+      .hero__slides {
+        display: flex;
+        height: 100%;
+        transition: transform 0.5s ease-in-out;
+      }
+
+      .hero__slide {
+        min-width: 100%;
+        height: 100%;
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .hero__slide::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          135deg,
+          var(--primary-color),
+          var(--secondary-color)
+        );
+        opacity: 0.9;
+      }
+
+      .hero__content {
+        position: relative;
+        z-index: 2;
+        text-align: center;
+        color: var(--white);
+        padding: 2rem;
+      }
+
+      .hero__title {
+        font-size: 3rem;
+        font-weight: bold;
+        margin-bottom: 1rem;
+      }
+
+      .hero__subtitle {
+        font-size: 1.5rem;
+        margin-bottom: 2rem;
+      }
+
+      .hero__cta {
+        display: inline-block;
+        background: var(--white);
+        color: var(--primary-color);
+        padding: 1rem 2rem;
+        border-radius: var(--border-radius);
+        text-decoration: none;
+        font-weight: 600;
+        transition: transform var(--transition-speed);
+      }
+
+      .hero__cta:hover,
+      .hero__cta:focus {
+        transform: scale(1.05);
+      }
+
+      .hero__controls {
+        position: absolute;
+        bottom: 2rem;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        gap: 1rem;
+        z-index: 10;
+      }
+
+      .hero__control-btn {
+        background: rgba(255, 255, 255, 0.3);
+        border: 2px solid var(--white);
+        color: var(--white);
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        cursor: pointer;
+        font-size: 1.2rem;
+        transition: background var(--transition-speed);
+      }
+
+      .hero__control-btn:hover,
+      .hero__control-btn:focus {
+        background: rgba(255, 255, 255, 0.5);
+      }
+
+      .hero__dots {
+        position: absolute;
+        bottom: 2rem;
+        right: 2rem;
+        display: flex;
+        gap: 0.5rem;
+        z-index: 10;
+      }
+
+      .hero__dot {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.5);
+        border: none;
+        cursor: pointer;
+        transition: background var(--transition-speed);
+      }
+
+      .hero__dot--active {
+        background: var(--white);
+        width: 30px;
+        border-radius: 6px;
+      }
+
+      /* Participating Schools Section */
+      .schools {
+        padding: 4rem 0;
+        background: var(--bg-light);
+        overflow: hidden;
+      }
+
+      .schools__title {
+        text-align: center;
+        font-size: 2.5rem;
+        margin-bottom: 3rem;
+        color: var(--text-dark);
+      }
+
+      .schools__marquee {
+        position: relative;
+        overflow: hidden;
+        padding: 2rem 0;
+      }
+
+      .schools__track {
+        display: flex;
+        gap: 4rem;
+        animation: scroll-left 30s linear infinite;
+      }
+
+      .schools__track:hover,
+      .schools__track:focus-within {
+        animation-play-state: paused;
+      }
+
+      .schools__track--reverse {
+        animation: scroll-right 30s linear infinite;
+      }
+
+      @keyframes scroll-left {
+        0% {
+          transform: translateX(0);
+        }
+        100% {
+          transform: translateX(-50%);
+        }
+      }
+
+      @keyframes scroll-right {
+        0% {
+          transform: translateX(-50%);
+        }
+        100% {
+          transform: translateX(0);
+        }
+      }
+
+      .schools__logo {
+        flex-shrink: 0;
+        width: 150px;
+        height: 80px;
+        background: var(--white);
+        border-radius: var(--border-radius);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: var(--shadow);
+        font-weight: 600;
+        color: var(--primary-color);
+        text-align: center;
+        padding: 1rem;
+      }
+
+      /* Choose School Section */
+      .choose-school {
+        padding: 4rem 0;
+      }
+
+      .choose-school__title {
+        text-align: center;
+        font-size: 2.5rem;
+        margin-bottom: 3rem;
+        color: var(--text-dark);
+      }
+
+      .choose-school__grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 2rem;
+      }
+
+      .choose-school__slider {
+        display: none;
+      }
+
+      .school-card {
+        background: var(--white);
+        border-radius: var(--border-radius);
+        overflow: hidden;
+        box-shadow: var(--shadow-lg);
+        transition: transform var(--transition-speed);
+      }
+
+      .school-card:hover,
+      .school-card:focus-within {
+        transform: translateY(-8px);
+      }
+
+      .school-card__image {
+        width: 100%;
+        height: 200px;
+        background: linear-gradient(
+          135deg,
+          var(--primary-color),
+          var(--secondary-color)
+        );
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--white);
+        font-size: 3rem;
+      }
+
+      .school-card__content {
+        padding: 1.5rem;
+      }
+
+      .school-card__title {
+        font-size: 1.5rem;
+        margin-bottom: 0.5rem;
+      }
+
+      .school-card__description {
+        color: var(--text-light);
+        margin-bottom: 1rem;
+      }
+
+      .school-card__link {
+        display: inline-block;
+        color: var(--primary-color);
+        text-decoration: none;
+        font-weight: 600;
+        transition: color var(--transition-speed);
+      }
+
+      .school-card__link:hover,
+      .school-card__link:focus {
+        color: var(--secondary-color);
+      }
+
+      /* Exhibition Section */
+      .exhibition {
+        padding: 4rem 0;
+        background: var(--bg-light);
+      }
+
+      .exhibition__title {
+        text-align: center;
+        font-size: 2.5rem;
+        margin-bottom: 3rem;
+        color: var(--text-dark);
+      }
+
+      .exhibition__slider {
+        position: relative;
+        overflow: hidden;
+      }
+
+      .exhibition__track {
+        display: flex;
+        gap: 2rem;
+        transition: transform 0.5s ease-in-out;
+      }
+
+      .exhibition__card {
+        flex: 0 0 calc(33.333% - 1.333rem);
+        background: var(--white);
+        border-radius: var(--border-radius);
+        overflow: hidden;
+        box-shadow: var(--shadow-lg);
+        min-height: 400px;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .exhibition__card-image {
+        width: 100%;
+        height: 200px;
+        background: linear-gradient(
+          45deg,
+          var(--primary-color),
+          var(--secondary-color)
+        );
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--white);
+        font-size: 2rem;
+      }
+
+      .exhibition__card-content {
+        padding: 1.5rem;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .exhibition__card-title {
+        font-size: 1.3rem;
+        margin-bottom: 0.5rem;
+      }
+
+      .exhibition__card-description {
+        color: var(--text-light);
+        flex: 1;
+      }
+
+      .exhibition__controls {
+        display: flex;
+        justify-content: center;
+        gap: 1rem;
+        margin-top: 2rem;
+      }
+
+      .exhibition__control-btn {
+        background: var(--primary-color);
+        color: var(--white);
+        border: none;
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        cursor: pointer;
+        font-size: 1.2rem;
+        transition: background var(--transition-speed);
+      }
+
+      .exhibition__control-btn:hover,
+      .exhibition__control-btn:focus {
+        background: var(--secondary-color);
+      }
+
+      /* Footer */
+      .footer {
+        background: var(--text-dark);
+        color: var(--white);
+        padding: 2rem 0;
+        text-align: center;
+      }
+
+      /* Mobile Styles */
+      @media (max-width: 768px) {
+        .header__nav {
+          gap: 1rem;
+          font-size: 0.9rem;
+        }
+
+        .hero {
+          height: 400px;
+        }
+
+        .hero__title {
+          font-size: 2rem;
+        }
+
+        .hero__subtitle {
+          font-size: 1.2rem;
+        }
+
+        .schools__logo {
+          width: 120px;
+          height: 60px;
+        }
+
+        .choose-school__grid {
+          display: none;
+        }
+
+        .choose-school__slider {
+          display: block;
+          position: relative;
+          overflow: hidden;
+        }
+
+        .choose-school__track {
+          display: flex;
+          transition: transform 0.5s ease-in-out;
+          touch-action: pan-y;
+        }
+
+        .choose-school__track .school-card {
+          flex: 0 0 100%;
+          scroll-snap-align: start;
+        }
+
+        .choose-school__dots {
+          display: flex;
+          justify-content: center;
+          gap: 0.5rem;
+          margin-top: 1.5rem;
+        }
+
+        .choose-school__dot {
+          width: 12px;
+          height: 12px;
+          border-radius: 50%;
+          background: var(--text-light);
+          border: none;
+          cursor: pointer;
+          transition: background var(--transition-speed);
+        }
+
+        .choose-school__dot--active {
+          background: var(--primary-color);
+          width: 30px;
+          border-radius: 6px;
+        }
+
+        .exhibition__card {
+          flex: 0 0 100%;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .header__logo {
+          font-size: 1.2rem;
+        }
+
+        .header__nav {
+          gap: 0.5rem;
+          font-size: 0.8rem;
+        }
+
+        .hero__title {
+          font-size: 1.5rem;
+        }
+
+        .hero__subtitle {
+          font-size: 1rem;
+        }
+
+        .schools__title,
+        .choose-school__title,
+        .exhibition__title {
+          font-size: 1.8rem;
+        }
+      }
+
+      @media (min-width: 769px) and (max-width: 1024px) {
+        .exhibition__card {
+          flex: 0 0 calc(50% - 1rem);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <header class="header">
+      <div class="header__container">
+        <div class="header__logo">School Exhibition</div>
+        <nav aria-label="Main navigation">
+          <ul class="header__nav">
+            <li><a href="#hero">Home</a></li>
+            <li><a href="#schools">Schools</a></li>
+            <li><a href="#choose">Choose</a></li>
+            <li><a href="#exhibition">Exhibition</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <!-- Hero Section -->
+      <section id="hero" class="hero" aria-label="Hero slider">
+        <div class="hero__slider">
+          <div class="hero__slides" role="region" aria-live="polite">
+            <div class="hero__slide">
+              <div class="hero__content">
+                <h1 class="hero__title">Welcome to School Exhibition 2024</h1>
+                <p class="hero__subtitle">
+                  Celebrating Student Innovation & Creativity
+                </p>
+                <a href="#exhibition" class="hero__cta">Explore Exhibition</a>
+              </div>
+            </div>
+            <div class="hero__slide">
+              <div class="hero__content">
+                <h1 class="hero__title">Discover Amazing Projects</h1>
+                <p class="hero__subtitle">From Science to Arts & Beyond</p>
+                <a href="#choose" class="hero__cta">View Schools</a>
+              </div>
+            </div>
+            <div class="hero__slide">
+              <div class="hero__content">
+                <h1 class="hero__title">Join Us in Celebrating Talent</h1>
+                <p class="hero__subtitle">
+                  Annual Inter-School Exhibition Event
+                </p>
+                <a href="#schools" class="hero__cta">Participating Schools</a>
+              </div>
+            </div>
+          </div>
+          <div class="hero__controls">
+            <button
+              class="hero__control-btn"
+              aria-label="Previous slide"
+              onclick="heroSlider.prev()"
+            >
+              ‹
+            </button>
+            <button
+              class="hero__control-btn"
+              aria-label="Play/Pause slider"
+              onclick="heroSlider.togglePlay()"
+            >
+              ❚❚
+            </button>
+            <button
+              class="hero__control-btn"
+              aria-label="Next slide"
+              onclick="heroSlider.next()"
+            >
+              ›
+            </button>
+          </div>
+          <div
+            class="hero__dots"
+            role="tablist"
+            aria-label="Slide navigation"
+          ></div>
+        </div>
+      </section>
+
+      <!-- Participating Schools -->
+      <section id="schools" class="schools">
+        <div class="container">
+          <h2 class="schools__title">Participating Schools</h2>
+        </div>
+        <div class="schools__marquee" aria-label="Scrolling school logos">
+          <div class="schools__track" tabindex="0">
+            <div class="schools__logo">Greenwood High</div>
+            <div class="schools__logo">Riverside Academy</div>
+            <div class="schools__logo">Oakmont School</div>
+            <div class="schools__logo">Valley View</div>
+            <div class="schools__logo">Hillside Institute</div>
+            <div class="schools__logo">Lakeside School</div>
+            <!-- Duplicate for seamless loop -->
+            <div class="schools__logo">Greenwood High</div>
+            <div class="schools__logo">Riverside Academy</div>
+            <div class="schools__logo">Oakmont School</div>
+            <div class="schools__logo">Valley View</div>
+            <div class="schools__logo">Hillside Institute</div>
+            <div class="schools__logo">Lakeside School</div>
+          </div>
+        </div>
+        <div
+          class="schools__marquee"
+          aria-label="Scrolling school logos reverse"
+        >
+          <div class="schools__track schools__track--reverse" tabindex="0">
+            <div class="schools__logo">Maple Leaf School</div>
+            <div class="schools__logo">Cedar Point</div>
+            <div class="schools__logo">Pinecrest Academy</div>
+            <div class="schools__logo">Willow Creek</div>
+            <div class="schools__logo">Birchwood School</div>
+            <div class="schools__logo">Elmwood Institute</div>
+            <!-- Duplicate for seamless loop -->
+            <div class="schools__logo">Maple Leaf School</div>
+            <div class="schools__logo">Cedar Point</div>
+            <div class="schools__logo">Pinecrest Academy</div>
+            <div class="schools__logo">Willow Creek</div>
+            <div class="schools__logo">Birchwood School</div>
+            <div class="schools__logo">Elmwood Institute</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Choose the School -->
+      <section id="choose" class="choose-school">
+        <div class="container">
+          <h2 class="choose-school__title">Choose Your School</h2>
+
+          <!-- Desktop Grid -->
+          <div class="choose-school__grid">
+            <article class="school-card">
+              <div class="school-card__image" aria-hidden="true">🏫</div>
+              <div class="school-card__content">
+                <h3 class="school-card__title">Science Academy</h3>
+                <p class="school-card__description">
+                  Pioneering research and innovation in STEM education
+                </p>
+                <a href="#" class="school-card__link">Learn More →</a>
+              </div>
+            </article>
+            <article class="school-card">
+              <div class="school-card__image" aria-hidden="true">🎨</div>
+              <div class="school-card__content">
+                <h3 class="school-card__title">Arts Institute</h3>
+                <p class="school-card__description">
+                  Nurturing creative excellence and artistic expression
+                </p>
+                <a href="#" class="school-card__link">Learn More →</a>
+              </div>
+            </article>
+            <article class="school-card">
+              <div class="school-card__image" aria-hidden="true">⚽</div>
+              <div class="school-card__content">
+                <h3 class="school-card__title">Sports Complex</h3>
+                <p class="school-card__description">
+                  Excellence in athletics and physical education
+                </p>
+                <a href="#" class="school-card__link">Learn More →</a>
+              </div>
+            </article>
+            <article class="school-card">
+              <div class="school-card__image" aria-hidden="true">💻</div>
+              <div class="school-card__content">
+                <h3 class="school-card__title">Tech Hub</h3>
+                <p class="school-card__description">
+                  Leading innovation in technology and coding
+                </p>
+                <a href="#" class="school-card__link">Learn More →</a>
+              </div>
+            </article>
+          </div>
+
+          <!-- Mobile Slider -->
+          <div
+            class="choose-school__slider"
+            role="region"
+            aria-label="School selection slider"
+          >
+            <div class="choose-school__track">
+              <article class="school-card">
+                <div class="school-card__image" aria-hidden="true">🏫</div>
+                <div class="school-card__content">
+                  <h3 class="school-card__title">Science Academy</h3>
+                  <p class="school-card__description">
+                    Pioneering research and innovation in STEM education
+                  </p>
+                  <a href="#" class="school-card__link">Learn More →</a>
+                </div>
+              </article>
+              <article class="school-card">
+                <div class="school-card__image" aria-hidden="true">🎨</div>
+                <div class="school-card__content">
+                  <h3 class="school-card__title">Arts Institute</h3>
+                  <p class="school-card__description">
+                    Nurturing creative excellence and artistic expression
+                  </p>
+                  <a href="#" class="school-card__link">Learn More →</a>
+                </div>
+              </article>
+              <article class="school-card">
+                <div class="school-card__image" aria-hidden="true">⚽</div>
+                <div class="school-card__content">
+                  <h3 class="school-card__title">Sports Complex</h3>
+                  <p class="school-card__description">
+                    Excellence in athletics and physical education
+                  </p>
+                  <a href="#" class="school-card__link">Learn More →</a>
+                </div>
+              </article>
+              <article class="school-card">
+                <div class="school-card__image" aria-hidden="true">💻</div>
+                <div class="school-card__content">
+                  <h3 class="school-card__title">Tech Hub</h3>
+                  <p class="school-card__description">
+                    Leading innovation in technology and coding
+                  </p>
+                  <a href="#" class="school-card__link">Learn More →</a>
+                </div>
+              </article>
+            </div>
+            <div
+              class="choose-school__dots"
+              role="tablist"
+              aria-label="School navigation"
+            ></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Exhibition Section -->
+      <section id="exhibition" class="exhibition">
+        <div class="container">
+          <h2 class="exhibition__title">Exhibition Highlights</h2>
+          <div
+            class="exhibition__slider"
+            role="region"
+            aria-label="Exhibition highlights slider"
+          >
+            <div class="exhibition__track">
+              <article class="exhibition__card">
+                <div class="exhibition__card-image" aria-hidden="true">🔬</div>
+                <div class="exhibition__card-content">
+                  <h3 class="exhibition__card-title">Robotics & AI</h3>
+                  <p class="exhibition__card-description">
+                    Cutting-edge robotics projects showcasing artificial
+                    intelligence and automation innovations from our talented
+                    students.
+                  </p>
+                </div>
+              </article>
+              <article class="exhibition__card">
+                <div class="exhibition__card-image" aria-hidden="true">🌱</div>
+                <div class="exhibition__card-content">
+                  <h3 class="exhibition__card-title">Environmental Science</h3>
+                  <p class="exhibition__card-description">
+                    Sustainable solutions and ecological research addressing
+                    climate change and conservation efforts.
+                  </p>
+                </div>
+              </article>
+              <article class="exhibition__card">
+                <div class="exhibition__card-image" aria-hidden="true">🎭</div>
+                <div class="exhibition__card-content">
+                  <h3 class="exhibition__card-title">Performing Arts</h3>
+                  <p class="exhibition__card-description">
+                    Live performances featuring drama, music, and dance from our
+                    most talented performing arts students.
+                  </p>
+                </div>
+              </article>
+              <article class="exhibition__card">
+                <div class="exhibition__card-image" aria-hidden="true">📱</div>
+                <div class="exhibition__card-content">
+                  <h3 class="exhibition__card-title">App Development</h3>
+                  <p class="exhibition__card-description">
+                    Innovative mobile applications solving real-world problems
+                    created by our computer science students.
+                  </p>
+                </div>
+              </article>
+              <article class="exhibition__card">
+                <div class="exhibition__card-image" aria-hidden="true">🖼️</div>
+                <div class="exhibition__card-content">
+                  <h3 class="exhibition__card-title">Visual Arts Gallery</h3>
+                  <p class="exhibition__card-description">
+                    Stunning artwork including paintings, sculptures, and
+                    digital art from our creative artists.
+                  </p>
+                </div>
+              </article>
+              <article class="exhibition__card">
+                <div class="exhibition__card-image" aria-hidden="true">🚀</div>
+                <div class="exhibition__card-content">
+                  <h3 class="exhibition__card-title">Space & Astronomy</h3>
+                  <p class="exhibition__card-description">
+                    Explore the cosmos with astronomy projects, telescopes, and
+                    space exploration research.
+                  </p>
+                </div>
+              </article>
+            </div>
+            <div class="exhibition__controls">
+              <button
+                class="exhibition__control-btn"
+                aria-label="Previous exhibition"
+                onclick="exhibitionSlider.prev()"
+              >
+                ‹
+              </button>
+              <button
+                class="exhibition__control-btn"
+                aria-label="Next exhibition"
+                onclick="exhibitionSlider.next()"
+              >
+                ›
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container">
+        <p>&copy; 2024 School Exhibition. All rights reserved.</p>
+      </div>
+    </footer>
+
+    <script>
+      // Hero Slider
+      const heroSlider = {
+        currentSlide: 0,
+        slides: document.querySelectorAll(".hero__slide"),
+        slidesContainer: document.querySelector(".hero__slides"),
+        dotsContainer: document.querySelector(".hero__dots"),
+        autoPlayInterval: null,
+        isPlaying: true,
+
+        init() {
+          this.createDots();
+          this.startAutoPlay();
+          this.addTouchSupport();
+          document
+            .querySelector(".hero")
+            .addEventListener("mouseenter", () => this.stopAutoPlay());
+          document
+            .querySelector(".hero")
+            .addEventListener("mouseleave", () => this.startAutoPlay());
+        },
+
+        createDots() {
+          this.slides.forEach((_, index) => {
+            const dot = document.createElement("button");
+            dot.classList.add("hero__dot");
+            if (index === 0) dot.classList.add("hero__dot--active");
+            dot.setAttribute("aria-label", `Go to slide ${index + 1}`);
+            dot.onclick = () => this.goToSlide(index);
+            this.dotsContainer.appendChild(dot);
+          });
+        },
+
+        goToSlide(index) {
+          this.currentSlide = index;
+          this.slidesContainer.style.transform = `translateX(-${index * 100}%)`;
+          this.updateDots();
+        },
+
+        updateDots() {
+          document.querySelectorAll(".hero__dot").forEach((dot, index) => {
+            dot.classList.toggle(
+              "hero__dot--active",
+              index === this.currentSlide
+            );
+          });
+        },
+
+        next() {
+          this.currentSlide = (this.currentSlide + 1) % this.slides.length;
+          this.goToSlide(this.currentSlide);
+        },
+
+        prev() {
+          this.currentSlide =
+            (this.currentSlide - 1 + this.slides.length) % this.slides.length;
+          this.goToSlide(this.currentSlide);
+        },
+
+        startAutoPlay() {
+          if (this.isPlaying) {
+            this.autoPlayInterval = setInterval(() => this.next(), 5000);
+          }
+        },
+
+        stopAutoPlay() {
+          clearInterval(this.autoPlayInterval);
+        },
+
+        togglePlay() {
+          this.isPlaying = !this.isPlaying;
+          const btn = document.querySelector(".hero__control-btn:nth-child(2)");
+          btn.textContent = this.isPlaying ? "❚❚" : "▶";
+          if (this.isPlaying) {
+            this.startAutoPlay();
+          } else {
+            this.stopAutoPlay();
+          }
+        },
+
+        addTouchSupport() {
+          let startX = 0;
+          let isDragging = false;
+
+          this.slidesContainer.addEventListener("touchstart", (e) => {
+            startX = e.touches[0].clientX;
+            isDragging = true;
+          });
+
+          this.slidesContainer.addEventListener("touchmove", (e) => {
+            if (!isDragging) return;
+          });
+
+          this.slidesContainer.addEventListener("touchend", (e) => {
+            if (!isDragging) return;
+            const endX = e.changedTouches[0].clientX;
+            const diff = startX - endX;
+            if (Math.abs(diff) > 50) {
+              if (diff > 0) this.next();
+              else this.prev();
+            }
+            isDragging = false;
+          });
+        },
+      };
+
+      // Choose School Mobile Slider
+      const chooseSchoolSlider = {
+        currentSlide: 0,
+        track: document.querySelector(".choose-school__track"),
+        dotsContainer: document.querySelector(".choose-school__dots"),
+        cards: document.querySelectorAll(".choose-school__slider .school-card"),
+
+        init() {
+          if (!this.track) return;
+          this.createDots();
+          this.addTouchSupport();
+        },
+
+        createDots() {
+          if (!this.dotsContainer) return;
+          this.cards.forEach((_, index) => {
+            const dot = document.createElement("button");
+            dot.classList.add("choose-school__dot");
+            if (index === 0) dot.classList.add("choose-school__dot--active");
+            dot.setAttribute("aria-label", `Go to school ${index + 1}`);
+            dot.onclick = () => this.goToSlide(index);
+            this.dotsContainer.appendChild(dot);
+          });
+        },
+
+        goToSlide(index) {
+          this.currentSlide = index;
+          this.track.style.transform = `translateX(-${index * 100}%)`;
+          this.updateDots();
+        },
+
+        updateDots() {
+          document
+            .querySelectorAll(".choose-school__dot")
+            .forEach((dot, index) => {
+              dot.classList.toggle(
+                "choose-school__dot--active",
+                index === this.currentSlide
+              );
+            });
+        },
+
+        addTouchSupport() {
+          let startX = 0;
+          let isDragging = false;
+
+          this.track.addEventListener("touchstart", (e) => {
+            startX = e.touches[0].clientX;
+            isDragging = true;
+          });
+
+          this.track.addEventListener("touchend", (e) => {
+            if (!isDragging) return;
+            const endX = e.changedTouches[0].clientX;
+            const diff = startX - endX;
+            if (Math.abs(diff) > 50) {
+              if (diff > 0 && this.currentSlide < this.cards.length - 1) {
+                this.goToSlide(this.currentSlide + 1);
+              } else if (diff < 0 && this.currentSlide > 0) {
+                this.goToSlide(this.currentSlide - 1);
+              }
+            }
+            isDragging = false;
+          });
+        },
+      };
+
+      // Exhibition Slider
+      const exhibitionSlider = {
+        currentIndex: 0,
+        track: document.querySelector(".exhibition__track"),
+        cards: document.querySelectorAll(".exhibition__card"),
+        cardsPerView: 3,
+
+        init() {
+          this.updateCardsPerView();
+          window.addEventListener("resize", () => this.updateCardsPerView());
+          this.addTouchSupport();
+        },
+
+        updateCardsPerView() {
+          if (window.innerWidth < 769) {
+            this.cardsPerView = 1;
+          } else if (window.innerWidth < 1025) {
+            this.cardsPerView = 2;
+          } else {
+            this.cardsPerView = 3;
+          }
+        },
+
+        next() {
+          const maxIndex = this.cards.length - this.cardsPerView;
+          if (this.currentIndex < maxIndex) {
+            this.currentIndex++;
+            this.updatePosition();
+          }
+        },
+
+        prev() {
+          if (this.currentIndex > 0) {
+            this.currentIndex--;
+            this.updatePosition();
+          }
+        },
+
+        updatePosition() {
+          const cardWidth = this.cards[0].offsetWidth;
+          const gap = 32; // 2rem
+          const offset = -(this.currentIndex * (cardWidth + gap));
+          this.track.style.transform = `translateX(${offset}px)`;
+        },
+
+        addTouchSupport() {
+          let startX = 0;
+          let isDragging = false;
+
+          this.track.addEventListener("touchstart", (e) => {
+            startX = e.touches[0].clientX;
+            isDragging = true;
+          });
+
+          this.track.addEventListener("touchend", (e) => {
+            if (!isDragging) return;
+            const endX = e.changedTouches[0].clientX;
+            const diff = startX - endX;
+            if (Math.abs(diff) > 50) {
+              if (diff > 0) this.next();
+              else this.prev();
+            }
+            isDragging = false;
+          });
+        },
+      };
+
+      // Initialize all sliders
+      document.addEventListener("DOMContentLoaded", () => {
+        heroSlider.init();
+        chooseSchoolSlider.init();
+        exhibitionSlider.init();
+      });
+
+      // Keyboard navigation
+      document.addEventListener("keydown", (e) => {
+        if (e.target.closest(".hero")) {
+          if (e.key === "ArrowLeft") heroSlider.prev();
+          if (e.key === "ArrowRight") heroSlider.next();
+        }
+      });
+    </script>
+  </body>
+</html>
